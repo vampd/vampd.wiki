@@ -7,8 +7,11 @@ Here is a typical issue you might find:
 ![](http://content.screencast.com/users/Tim_Whitney/folders/Jing/media/fdac2a85-af33-40fd-8fba-d8d6da1b5f8b/00000009.png)
 
 The **red text** is telling you where the issue is coming from. 
+
 **NoMethodError** is telling you what the actual ruby issue is. This says that there is an empty hash where data is expected. 
+
 **Cookbook Trace:** is describing where in the cookbook it is coming from. Also, only important if you are debugging the cookbook 
+
 **Relevant File Content:** This is **important**! While this looks like a bunch of ruby code that has just been vomited on the screen, it is actually just parsing the json file and describing what the cookbook is looking for. For example, here it is saying that in your json, a path is expected for your docroot, empty is not acceptable. 
 
 To resolve this issue, go into chef/roles/ and edit the json file with a missing docroot, and add it. 

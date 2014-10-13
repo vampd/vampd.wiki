@@ -11,7 +11,7 @@ To get up and running with an existing site follow these steps:
 1. Now run `vagrant provision` if you have a vagrant box up and running already.
  
 Example JSON for Database import:
-
+```
 {
   "name": "existing_site",
   "description": "The role for existing site",
@@ -45,3 +45,4 @@ Example JSON for Database import:
     }
   }
 }
+```

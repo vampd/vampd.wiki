@@ -2,12 +2,12 @@ Importing an existing codebase and database is one of the powerful things about 
 
 To get up and running with an existing site follow these steps:
 1. Download the database to the `~/vagrant/vampd directory`. We recommend placing it in folder named `sites/site_name/db`, that way when you are working on multiple sites your dbs are organized
-1. Copy the JSON below into a new file called `site_name.json`in `chef/roles`. Where `site_name`is the machine name of your site. Example: colorado.json would be the name of the json for the site colorado.com
-1. Now edit the json to change `existing_site` to the name of your site, same as the name of the file. 
-1. Change the path to the path of the database next to `"db_file"`
-1. Change the repository information to match your site. 
-1. Add the role to Vagrantfile at the bottom with this line `chef.add_role("existing_site")
-1. Now run `vagrant provision` if you have a vagrant box up and running already.
+2. Copy the JSON below into a new file called `site_name.json`in `chef/roles`. Where `site_name`is the machine name of your site. Example: colorado.json would be the name of the json for the site colorado.com
+3. Now edit the json to change `existing_site` to the name of your site, same as the name of the file. 
+4. Change the path to the path of the database next to `"db_file"`
+5. Change the repository information to match your site. 
+6. Add the role to Vagrantfile at the bottom with this line `chef.add_role("existing_site")
+7. Now run `vagrant provision` if you have a vagrant box up and running already.
  
 Example JSON for Database import:
 

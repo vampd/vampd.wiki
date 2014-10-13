@@ -1,6 +1,7 @@
 Importing an existing codebase and database is one of the powerful things about vampd. This allows you to work on a live site locally, have the database created and imported without any extra steps and run update.php in reproducible testable fashion. 
 
 To get up and running with an existing site follow these steps:
+
 1. Download the database to the `~/vagrant/vampd directory`. We recommend placing it in folder named `sites/site_name/db`, that way when you are working on multiple sites your dbs are organized
 1. Copy the JSON below into a new file called `site_name.json`in `chef/roles`. Where `site_name`is the machine name of your site. Example: colorado.json would be the name of the json for the site colorado.com
 1. Now edit the json to change `existing_site` to the name of your site, same as the name of the file. 

@@ -1,14 +1,15 @@
-Importing an existing codebase and database is one of the powerful things about vampd. This allows you to work on a live site locally, have the database created and imported without any extra steps and run update.php in reproducible testable fashion. 
+Importing an existing codebase and database is one of the powerful features of vampd. It allows you to work on a live site locally, import a database without any extra steps and run update.php in a reproducible, testable fashion. 
 
-To get up and running with an existing site follow these steps:
+To get up and running with an existing site, follow these steps:
 
-1. Download the database to the `~/vagrant/vampd directory`. We recommend placing it in folder named `sites/site_name/db`, that way when you are working on multiple sites your dbs are organized
-1. Copy the JSON below into a new file called `site_name.json`in `chef/roles`. Where `site_name`is the machine name of your site. Example: colorado.json would be the name of the json for the site colorado.com
-1. Now edit the json to change `existing_site` to the name of your site, same as the name of the file. 
-1. Change the path to the path of the database next to `"db_file"`
-1. Change the repository information to match your site. 
-1. Add the role to Vagrantfile at the bottom with this line `chef.add_role("existing_site")
-1. Now run `vagrant provision` if you have a vagrant box up and running already.
+1. Download the database to the `~/vagrant/vampd` directory. We recommend placing it in a directory named `sites/site_name/db`. This method of organization makes it easy to manage multiple sites at once.
+1. Create a new Chef role by copying the JSON below into a new file called `[site_name].json` under `chef/roles`. Where `[site_name]` is the machine name of your site. Example: example.json would be the name of the JSON for the site example.com
+1. Edit the copied JSON and change `existing_site` to the name of your site. This should be the same name used for the file in step #2. 
+1. Change the `"db_file"` property to reflect the path of the database dump created in step #1.
+1. Update the repository information to match that of your site.
+1. Save the JSON file once you have completed any other tweaks you may have.
+1. Add this new Chef role to the `Vagrantfile` at the bottom, with this line: `chef.add_role("existing_site")`
+1. Now, with the vampd box up and running, execute `vagrant provision` on the host system to incorporate your new site into the VM.
  
 Example JSON for Database import:
 ```

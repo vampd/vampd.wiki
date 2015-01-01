@@ -21,3 +21,12 @@ To resolve this issue, go into `chef/roles` and edit the JSON file with the miss
 A common issue that we see is pathing. Check your paths to make  sure the file exists where you are calling it. Often it is just a word or character off and will cause quite the headache.
 
 When using a Windows host, replace paths containing backslashes (`\`) with forward slashes (`/`). This keeps paths consistent between the host and guest operating systems.
+
+###"Permission denied @ rb_sysopen" / "It appears that you are not using the ChefDK"
+If your box fails to provision with a bunch of red text and the above messages, the fix is here:
+
+https://github.com/berkshelf/vagrant-berkshelf/issues/237#issuecomment-65250551
+
+Basically, edit /opt/chefdk/embedded/apps/berkshelf/lib/berkshelf/berksfile.rb and add an exclusion for .git to the FileSyncer.sync line so it reads:
+
+    FileSyncer.sync(scratch, destination, exclude: ['**/metadata.rb', '**/.git'])

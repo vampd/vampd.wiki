@@ -6,7 +6,7 @@ If you run into issues with permissions, you can reset your permissions on a per
 sh /root/[site_id]-files.sh
 ```
 
-## Install Script
+## Install Script (coming soon)
 If you are writing an install profile for a site and want to test the install process that occurs on provision. This is only generated if your site action is `install`
 ```
 sh /root/[site_id]-install.sh

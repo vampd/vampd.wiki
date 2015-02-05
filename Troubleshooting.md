@@ -30,3 +30,15 @@ https://github.com/berkshelf/vagrant-berkshelf/issues/237#issuecomment-65250551
 Basically, edit /opt/chefdk/embedded/apps/berkshelf/lib/berkshelf/berksfile.rb and add an exclusion for .git to the FileSyncer.sync line so it reads:
 
     FileSyncer.sync(scratch, destination, exclude: ['**/metadata.rb', '**/.git'])
+
+
+###"Shared folders that Chef requires are missing on the virtual machine."
+
+If your box fails to provision with the above message, it appears to be a bug in Vagrant:
+
+https://github.com/mitchellh/vagrant/issues/5199
+
+The work-around, from your vampd directory:
+
+    rm .vagrant/machines/drupaldev/virtualbox/synced_folders
+    vagrant reload --provision

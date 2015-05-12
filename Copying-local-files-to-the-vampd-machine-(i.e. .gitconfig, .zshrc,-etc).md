@@ -1,16 +1,16 @@
-1. If it does not exist, add the following to `Berksfile`:
+* If it does not exist, add the following to `Berksfile`:
 
 ```
 cookbook "vampd-developer", git: "https://github.com/vampd/vampd-developer", branch: "master"
 ```
 
-1. Add the following to `roles/base.json`
+* Add the following to `roles/base.json`
 
 ```
 "recipe[vampd-developer::copy]",
 ```
 
-1.  If it does not exist, add a role to your roles folder called vampd_dev.json with 
+* If it does not exist, add a role to your roles folder called vampd_dev.json with 
 the following content.
 
 ```
@@ -30,8 +30,8 @@ the following content.
 }
 ```
 
-1. Add your `.gitconfig` to your vagrant directory. It is shared on the virtual machine at `/vagrant`
+* Add your `.gitconfig` to your vagrant directory. It is shared on the virtual machine at `/vagrant`
 
-1. Delete `Berksfile.lock`
+* Delete `Berksfile.lock`
 
-1. Reprovision your machine.
+* Reprovision your machine.

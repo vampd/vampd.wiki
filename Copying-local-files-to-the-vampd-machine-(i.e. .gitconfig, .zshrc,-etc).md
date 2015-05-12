@@ -4,13 +4,13 @@
 cookbook "vampd-developer", git: "https://github.com/vampd/vampd-developer", branch: "master"
 ```
 
-* Add the following to `roles/base.json`
+1. Add the following to `roles/base.json`
 
 ```
 "recipe[vampd-developer::copy]",
 ```
 
-1  If it does not exist, add a role to your roles folder called vampd_dev.json with 
+1.  If it does not exist, add a role to your roles folder called vampd_dev.json with 
 the following content.
 
 {

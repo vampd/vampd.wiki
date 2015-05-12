@@ -13,6 +13,7 @@ cookbook "vampd-developer", git: "https://github.com/vampd/vampd-developer", bra
 1.  If it does not exist, add a role to your roles folder called vampd_dev.json with 
 the following content.
 
+```
 {
   "name": "vampd-developer",
   "description": "The base role that gets added to every machine.",

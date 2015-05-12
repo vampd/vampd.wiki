@@ -12,7 +12,7 @@ cookbook "vampd-developer", git: "https://github.com/vampd/vampd-developer", bra
 "recipe[vampd-developer::zsh]",
 ```
 
-* Add a role to your roles folder called vampd_dev.json
+* Add a role to your roles folder called `vampd_dev.json`
 
 ```
 {
